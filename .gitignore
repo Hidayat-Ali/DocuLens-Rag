@@ -81,3 +81,7 @@ Thumbs.db
 # ==============================
 *.log
 tempCodeRunnerFile.py
+requirements-backup.txt
+test_ingestion_pipeline.py
+test_pdf_loader.py
+test_text_splitter.py
