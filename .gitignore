@@ -85,3 +85,6 @@ requirements-backup.txt
 test_ingestion_pipeline.py
 test_pdf_loader.py
 test_text_splitter.py
+test_llm_service.py
+test_rag_chain.py
+test_retrieval.py
