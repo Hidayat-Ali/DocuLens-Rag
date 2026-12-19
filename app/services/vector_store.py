@@ -32,3 +32,16 @@ class VectorStore:
     def delete_documents(self, ids: list[str]) -> None:
 
         self.vector_store.delete(ids=ids)
+        
+    def similarity_search_with_score(
+        self,query: str,k: int = 4,metadata_filter: dict | None = None,):
+        return self.vector_store.similarity_search_with_score(
+        query=query,
+        k=k,
+        filter=metadata_filter,
+        )
+    def get_retriever(self, k: int = 4):
+        return self.vector_store.as_retriever(
+            search_type="similarity",
+            search_kwargs={"k": k}
+        )
