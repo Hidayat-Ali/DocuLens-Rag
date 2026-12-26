@@ -6,8 +6,12 @@ from dotenv import load_dotenv
 
 load_dotenv()
 
-if "GEMINI_API_KEY" not in os.environ:
-    os.environ["GEMINI_API_KEY"] = getpass.getpass("Enter your Gemini API key: ")
+import os
+
+api_key = os.getenv("GEMINI_API_KEY")
+
+if not api_key:
+    raise ValueError("GEMINI_API_KEY environment variable is not set")
 
 
 class LLMService:
