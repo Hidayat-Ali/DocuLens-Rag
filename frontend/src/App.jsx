@@ -6,6 +6,19 @@ import "./App.css";
 const API_BASE_URL =
   import.meta.env.VITE_API_BASE_URL || "http://localhost:8000";
 
+function safeUUID() {
+  if (
+    typeof crypto !== "undefined" &&
+    typeof crypto.randomUUID === "function"
+  ) {
+    return safeUUID();
+  }
+  return "xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g, (c) => {
+    const r = (Math.random() * 16) | 0;
+    const v = c === "x" ? r : (r & 0x3) | 0x8;
+    return v.toString(16);
+  });
+}
 function App() {
   const [documents, setDocuments] = useState([]);
   const [messages, setMessages] = useState([]);
@@ -33,7 +46,7 @@ function App() {
       }
 
       const newDocument = {
-        id: crypto.randomUUID(),
+        id: safeUUID(),
         name: data.filename || file.name,
       };
 
@@ -42,7 +55,7 @@ function App() {
       setMessages((previous) => [
         ...previous,
         {
-          id: crypto.randomUUID(),
+          id: safeUUID(),
           role: "assistant",
           content: `Successfully uploaded "${newDocument.name}". You can now ask questions about your documents.`,
         },
@@ -60,7 +73,7 @@ function App() {
     setLoading(true);
 
     const userMessage = {
-      id: crypto.randomUUID(),
+      id: safeUUID(),
       role: "user",
       content: question,
     };
@@ -85,7 +98,7 @@ function App() {
       setMessages((previous) => [
         ...previous,
         {
-          id: crypto.randomUUID(),
+          id: safeUUID(),
           role: "assistant",
           content: data.answer,
         },
@@ -96,7 +109,7 @@ function App() {
       setMessages((previous) => [
         ...previous,
         {
-          id: crypto.randomUUID(),
+          id: safeUUID(),
           role: "assistant",
           content:
             "Sorry, I could not process your question. Please try again.",
@@ -115,7 +128,7 @@ function App() {
   function handleSelectFile(document) {
     setMessages([
       {
-        id: crypto.randomUUID(),
+        id: safeUUID(),
         role: "assistant",
         content: `"${document.name}" is in your workspace. You can ask questions about your uploaded documents.`,
       },
